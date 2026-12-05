@@ -5,6 +5,22 @@ SUBJECTS = ("Python", "SQL", "AI")
 REQUIRED_COLUMNS = ("Student", *SUBJECTS)
 
 
+def calculate_average(marks):
+    return sum(marks) / len(marks)
+
+
+def get_letter_grade(average):
+    if average >= 90:
+        return "A"
+    if average >= 80:
+        return "B"
+    if average >= 70:
+        return "C"
+    if average >= 60:
+        return "D"
+    return "F"
+
+
 def main():
     try:
         with open("marks.csv", newline="", encoding="utf-8") as file:
@@ -49,10 +65,9 @@ def main():
                     continue
 
                 valid_count += 1
-                formatted_marks = ", ".join(
-                    f"{subject}={marks[subject]:g}" for subject in SUBJECTS
-                )
-                print(f"{student}: {formatted_marks}")
+                average = calculate_average([marks[subject] for subject in SUBJECTS])
+                grade = get_letter_grade(average)
+                print(f"{student}: Average={average:.2f}, Grade={grade}")
 
             if row_count == 0:
                 print("Error: marks.csv contains no student records.")
